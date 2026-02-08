@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memo App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>Memo</h1>
+      <button id="btn-new" class="btn-new" aria-label="새 메모 추가">+ 새 메모</button>
+    </header>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="메모 검색..."
+        autocomplete="off"
+      />
+    </div>
+
+    <main id="memo-list" class="memo-list"></main>
+
+    <!-- 메모 편집 모달 -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal">
+        <input
+          type="text"
+          id="modal-title"
+          class="modal-title"
+          placeholder="제목"
+        />
+        <textarea
+          id="modal-body"
+          class="modal-body"
+          placeholder="메모 내용을 입력하세요..."
+        ></textarea>
+        <div class="modal-footer">
+          <span id="modal-date" class="modal-date"></span>
+          <div class="modal-actions">
+            <button id="btn-delete" class="btn-delete">삭제</button>
+            <button id="btn-save" class="btn-save">저장</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
