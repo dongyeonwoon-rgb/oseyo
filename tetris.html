@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris</title>
+  <link rel="stylesheet" href="tetris.css" />
+</head>
+<body>
+  <div id="app">
+    <h1 class="title">TETRIS</h1>
+    <div class="game-container">
+      <div class="board-wrapper">
+        <canvas id="board" width="300" height="600"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-content">
+            <p id="overlay-text">PRESS START</p>
+            <button id="btn-start" class="btn-start">START</button>
+          </div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="info-box">
+          <h2>NEXT</h2>
+          <canvas id="next-piece" width="120" height="120"></canvas>
+        </div>
+        <div class="info-box">
+          <h2>SCORE</h2>
+          <p id="score" class="score-value">0</p>
+        </div>
+        <div class="info-box">
+          <h2>LEVEL</h2>
+          <p id="level" class="score-value">1</p>
+        </div>
+        <div class="info-box">
+          <h2>LINES</h2>
+          <p id="lines" class="score-value">0</p>
+        </div>
+        <div class="controls-info">
+          <h2>CONTROLS</h2>
+          <ul>
+            <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Move</li>
+            <li><kbd>&uarr;</kbd> Rotate</li>
+            <li><kbd>&darr;</kbd> Soft Drop</li>
+            <li><kbd>Space</kbd> Hard Drop</li>
+            <li><kbd>P</kbd> Pause</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile controls -->
+    <div class="mobile-controls">
+      <button class="ctrl-btn" id="btn-left">&larr;</button>
+      <button class="ctrl-btn" id="btn-rotate">&uarr;</button>
+      <button class="ctrl-btn" id="btn-down">&darr;</button>
+      <button class="ctrl-btn" id="btn-right">&rarr;</button>
+      <button class="ctrl-btn ctrl-wide" id="btn-drop">DROP</button>
+    </div>
+  </div>
+  <script src="tetris.js"></script>
+</body>
+</html>
