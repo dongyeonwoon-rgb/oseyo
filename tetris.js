@@ -83,7 +83,7 @@
   const btnStart = document.getElementById("btn-start");
 
   // --- Game state ---
-  let board = [];
+  let board = createBoard();
   let current = null;
   let nextPiece = null;
   let score = 0;
