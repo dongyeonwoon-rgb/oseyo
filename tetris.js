@@ -83,7 +83,7 @@
   const btnStart = document.getElementById("btn-start");
 
   // --- Game state ---
-  let board = [];
+  let board = createBoard();
   let current = null;
   let nextPiece = null;
   let score = 0;
@@ -190,20 +190,90 @@
   }
 
   // --- Drawing ---
-  function drawBlock(context, x, y, color, size) {
+  // Draws one Tetris cell as a cute cat face, tinted by piece color.
+  function drawCatFace(context, px, py, size, color) {
+    const cx = px + size / 2;
+    const cy = py + size * 0.56;
+    const r = size * 0.34;
+
+    context.save();
+
+    // Cell background
+    context.fillStyle = "rgba(255,255,255,0.05)";
+    context.fillRect(px, py, size, size);
+
+    // Ears
     context.fillStyle = color;
-    context.fillRect(x * size, y * size, size, size);
-    // Highlight
-    context.fillStyle = "rgba(255,255,255,0.2)";
-    context.fillRect(x * size, y * size, size, 2);
-    context.fillRect(x * size, y * size, 2, size);
-    // Shadow
-    context.fillStyle = "rgba(0,0,0,0.2)";
-    context.fillRect(x * size + size - 2, y * size, 2, size);
-    context.fillRect(x * size, y * size + size - 2, size, 2);
+    context.beginPath();
+    context.moveTo(cx - r * 0.9, cy - r * 0.6);
+    context.lineTo(cx - r * 1.3, cy - r * 1.6);
+    context.lineTo(cx - r * 0.2, cy - r * 1.05);
+    context.closePath();
+    context.fill();
+    context.beginPath();
+    context.moveTo(cx + r * 0.9, cy - r * 0.6);
+    context.lineTo(cx + r * 1.3, cy - r * 1.6);
+    context.lineTo(cx + r * 0.2, cy - r * 1.05);
+    context.closePath();
+    context.fill();
+
+    // Inner ears
+    context.fillStyle = "#ffb3c6";
+    context.beginPath();
+    context.moveTo(cx - r * 0.8, cy - r * 0.7);
+    context.lineTo(cx - r * 1.02, cy - r * 1.3);
+    context.lineTo(cx - r * 0.48, cy - r * 1.0);
+    context.closePath();
+    context.fill();
+    context.beginPath();
+    context.moveTo(cx + r * 0.8, cy - r * 0.7);
+    context.lineTo(cx + r * 1.02, cy - r * 1.3);
+    context.lineTo(cx + r * 0.48, cy - r * 1.0);
+    context.closePath();
+    context.fill();
+
+    // Head
+    context.fillStyle = color;
+    context.beginPath();
+    context.arc(cx, cy, r, 0, Math.PI * 2);
+    context.fill();
+
+    // Muzzle patch
+    context.fillStyle = "rgba(255,255,255,0.9)";
+    context.beginPath();
+    context.ellipse(cx, cy + r * 0.4, r * 0.55, r * 0.4, 0, 0, Math.PI * 2);
+    context.fill();
+
+    // Closed happy eyes
+    context.strokeStyle = "rgba(0,0,0,0.75)";
+    context.lineWidth = Math.max(1, size * 0.05);
+    context.lineCap = "round";
+    context.beginPath();
+    context.arc(cx - r * 0.42, cy - r * 0.05, r * 0.24, Math.PI * 0.15, Math.PI * 0.85);
+    context.stroke();
+    context.beginPath();
+    context.arc(cx + r * 0.42, cy - r * 0.05, r * 0.24, Math.PI * 0.15, Math.PI * 0.85);
+    context.stroke();
+
+    // Nose
+    context.fillStyle = "#ff7a9c";
+    context.beginPath();
+    context.moveTo(cx - r * 0.09, cy + r * 0.18);
+    context.lineTo(cx + r * 0.09, cy + r * 0.18);
+    context.lineTo(cx, cy + r * 0.32);
+    context.closePath();
+    context.fill();
+
     // Border
-    context.strokeStyle = "rgba(0,0,0,0.15)";
-    context.strokeRect(x * size, y * size, size, size);
+    context.strokeStyle = "rgba(0,0,0,0.25)";
+    context.lineWidth = 1;
+    context.strokeRect(px + 0.5, py + 0.5, size - 1, size - 1);
+
+    context.restore();
+  }
+
+  function drawBlock(context, x, y, color, size) {
+    drawCatFace(context, x * size, y * size, size, color);
   }
 
   function getGhostY() {
@@ -286,13 +356,7 @@
     for (let r = 0; r < shape.length; r++) {
       for (let c = 0; c < shape[r].length; c++) {
         if (!shape[r][c]) continue;
-        nextCtx.fillStyle = COLORS[nextPiece.type];
-        nextCtx.fillRect(offX + c * size, offY + r * size, size, size);
-        nextCtx.strokeStyle = "rgba(0,0,0,0.15)";
-        nextCtx.strokeRect(offX + c * size, offY + r * size, size, size);
-        nextCtx.fillStyle = "rgba(255,255,255,0.2)";
-        nextCtx.fillRect(offX + c * size, offY + r * size, size, 2);
-        nextCtx.fillRect(offX + c * size, offY + r * size, 2, size);
+        drawCatFace(nextCtx, offX + c * size, offY + r * size, size, COLORS[nextPiece.type]);
       }
     }
   }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breakout</title>
+  <link rel="stylesheet" href="breakout.css" />
+</head>
+<body>
+  <div id="app">
+    <h1 class="title">BREAKOUT</h1>
+    <div class="game-container">
+      <div class="board-wrapper">
+        <canvas id="board" width="480" height="640"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-content">
+            <p id="overlay-text">PRESS START</p>
+            <button id="btn-start" class="btn-start">START</button>
+          </div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="info-box">
+          <h2>SCORE</h2>
+          <p id="score" class="score-value">0</p>
+        </div>
+        <div class="info-box">
+          <h2>LEVEL</h2>
+          <p id="level" class="score-value">1</p>
+        </div>
+        <div class="info-box">
+          <h2>LIVES</h2>
+          <p id="lives" class="score-value">3</p>
+        </div>
+        <div class="controls-info">
+          <h2>CONTROLS</h2>
+          <ul>
+            <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Move Paddle</li>
+            <li><kbd>Space</kbd> Launch Ball</li>
+            <li><kbd>P</kbd> Pause</li>
+            <li>Mouse / Touch also works</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile controls -->
+    <div class="mobile-controls">
+      <button class="ctrl-btn" id="btn-left">&larr;</button>
+      <button class="ctrl-btn ctrl-wide" id="btn-launch">LAUNCH</button>
+      <button class="ctrl-btn" id="btn-right">&rarr;</button>
+    </div>
+  </div>
+  <script src="breakout.js"></script>
+</body>
+</html>
